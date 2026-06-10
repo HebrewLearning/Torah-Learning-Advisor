@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kuntres Hilchos Talmud Torah Advisor</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#10243f,#224f70);color:#10243f}
+.wrap{max-width:900px;margin:auto;padding:30px}
+.card{background:#fff;border-radius:24px;padding:30px;box-shadow:0 20px 60px #0005}
+.hero{text-align:center;color:white;padding:40px 20px}
+.hero h1{font-size:42px;margin:0}
+.hero p{font-size:18px;opacity:.9}
+button{background:#c89b3c;color:white;border:0;border-radius:14px;padding:14px 20px;font-size:16px;cursor:pointer;margin:8px 0;width:100%;text-align:left}
+button:hover{background:#ad842e}
+.option{display:block}
+.result h2{color:#123}
+.badge{display:inline-block;background:#eef3ff;color:#224f70;border-radius:99px;padding:7px 12px;margin:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:20px}
+.box{background:#f7f2e8;border-radius:18px;padding:18px}
+.small{font-size:14px;color:#555}
+.restart{text-align:center;background:#224f70}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>Torah Learning Advisor</h1>
+<p>Personal guidance based on <b>Kuntres Hilchos Talmud Torah</b></p>
+</div>
+
+<div class="wrap">
+<div class="card" id="app"></div>
+</div>
+
+<script>
+let answers = {};
+let step = 0;
+
+const questions = [
+{
+key:"background",
+q:"What best describes your current learning background?",
+a:[
+["advanced","You can learn Gemara with Rashi and Tosafos independently"],
+["help","You can learn Gemara with help, but not really independently"],
+["rusty","You learned in yeshivah but are rusty and need structure"],
+["weak","You never became strong in Gemara"],
+["english","You mainly learn in English or translated sefarim"]
+]
+},
+{
+key:"halacha",
+q:"When you learn, do you usually reach a clear final halachah?",
+a:[
+["yes","Yes, you usually get to practical halachah"],
+["sometimes","Sometimes, but not consistently"],
+["no","No, you mostly learn Gemara/lamdus without reaching halachah"],
+["separate","You learn halachah separately, but not usually from the sugya"]
+]
+},
+{
+key:"time",
+q:"How much time can you realistically learn each day?",
+a:[
+["low","15–30 minutes"],
+["medium","30–60 minutes"],
+["good","1–2 hours"],
+["strong","2–4 hours"],
+["verystrong","4+ hours"]
+]
+},
+{
+key:"review",
+q:"Do you have a serious review system?",
+a:[
+["yes","Yes, with a system"],
+["some","Somewhat"],
+["no","No, you mostly move on to new material"]
+]
+},
+{
+key:"language",
+q:"Which language helps you understand Torah most clearly right now?",
+a:[
+["hebrew","Hebrew/Aramaic comfortably"],
+["mixed","Some Hebrew, but English is clearer"],
+["english","English is much clearer"],
+["onlyenglish","Almost only English"]
+]
+},
+{
+key:"goal",
+q:"What is your main goal?",
+a:[
+["tch","Become a real talmid chacham"],
+["halacha","Know practical halachah clearly"],
+["structure","Build a serious daily seder"],
+["skills","Build Gemara skills"],
+["all","All of the above"]
+]
+}
+];
+
+function render(){
+const app=document.getElementById("app");
+if(step>=questions.length){showResult();return;}
+let x=questions[step];
+app.innerHTML=`<h2>${x.q}</h2><p class="small">Answer based on where you are now, not where you wish you were.</p>`+
+x.a.map(o=>`<button class="option" onclick="choose('${x.key}','${o[0]}')">${o[1]}</button>`).join("");
+}
+
+function choose(k,v){answers[k]=v;step++;render();}
+
+function showResult(){
+let track="Structured Growth Track";
+let plan="";
+let split=[];
+
+if(answers.background==="advanced" && (answers.time==="strong"||answers.time==="verystrong")){
+track="Advanced Rebuild Plan";
+plan=`You have real learning ability, so your main avodah is not just more Gemara or more lomdus. Based on Kuntres Hilchos Talmud Torah, you should redirect your seder so that every sugya moves toward clear halachic conclusion, organized notes, and review. Lamdus is a tool, not the final goal.`;
+split=[
+["Gemara to Halachah","40%"],
+["Halachah lemaaseh","20%"],
+["Review","20%"],
+["Chumash/Nach/Aggadah","10%"],
+["Mussar","10%"]
+];
+}
+else if(answers.background==="english" || answers.language==="english" || answers.language==="onlyenglish"){
+track="English-First Structured Growth Track";
+plan=`You should learn in the language that gives you the clearest understanding. Based on Kuntres Hilchos Talmud Torah, if Hebrew or Aramaic prevents clarity, you should not waste your main learning time there. Build practical halachah, review, Chumash/Nach, mussar, and Gemara skills slowly.`;
+split=[
+["Practical Halachah with reasons","40%"],
+["Review","20%"],
+["Chumash/Nach/Hashkafah","15%"],
+["Gemara skill-building","15%"],
+["Mussar","10%"]
+];
+}
+else{
+track="Balanced Torah Foundation Track";
+plan=`You need a balanced seder. Based on Kuntres Hilchos Talmud Torah, your learning should include practical halachah, review, Chumash/Nach, mussar, and Gemara according to your ability. The goal is clarity, retention, and living with Hashem through Torah.`;
+split=[
+["Halachah","35%"],
+["Gemara or Gemara skills","25%"],
+["Review","20%"],
+["Chumash/Nach","10%"],
+["Mussar","10%"]
+];
+}
+
+document.getElementById("app").innerHTML=`
+<div class="result">
+<h2>Your Recommended Track: ${track}</h2>
+<p>${plan}</p>
+
+<div>
+<span class="badge">Based on Kuntres Hilchos Talmud Torah</span>
+<span class="badge">Use “you” guidance</span>
+<span class="badge">Halachah-focused learning</span>
+</div>
+
+<h3>Your suggested time split</h3>
+<div class="grid">
+${split.map(x=>`<div class="box"><b>${x[0]}</b><br><span>${x[1]}</span></div>`).join("")}
+</div>
+
+<h3>Your next steps</h3>
+<p>
+Start with the halachos you need in daily life: Berachos, Tefillah, Shema, Shabbos, Yom Tov, Bein Adam Lechaveiro, basic Choshen Mishpat, some Yoreh Deah, and relevant Even Haezer.
+Keep reviewing. Torah you understand must become Torah you can answer clearly.
+</p>
+
+<p>
+You should also find a Rav, rebbe, or serious chavrusa who can help you check your conclusions and guide your growth.
+</p>
+
+<button class="restart" onclick="answers={};step=0;render()">Start Over</button>
+</div>`;
+}
+render();
+</script>
+</body>
+</html>
